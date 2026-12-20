@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TỪ HỘI ĐỒNG THÁM TỬ ĐIÊN DÀNH CHO LÃ XUÂN NGHI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07131e;
+      --bg-elev: #0d1d2b;
+      --card: #122536;
+      --text: #edf5f9;
+      --muted: #93abc0;
+      --accent: #eab308;       /* Vàng đồng dấu mộc / thẻ hành lý */
+      --accent-soft: rgba(234, 179, 8, 0.14);
+      --teal: #14b8a6;         /* Ngọc lam tuyến bay / mở khóa */
+      --teal-soft: rgba(20, 184, 166, 0.15);
+      --danger: #f97316;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 6%, rgba(20, 184, 166, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(234, 179, 8, 0.15), transparent 38%),
+        linear-gradient(180deg, #07131e 0%, #091724 55%, #061019 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+
+    .app {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* Header du học + mật vụ */
+    .hero {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.015),
+          rgba(255, 255, 255, 0.015) 12px,
+          transparent 12px,
+          transparent 24px
+        ),
+        linear-gradient(145deg, rgba(18, 37, 54, 0.97), rgba(10, 22, 33, 0.97));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--teal);
+    }
+
+    .boarding-stamp {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px dashed rgba(234, 179, 8, 0.55);
+      padding: 5px 11px;
+      border-radius: 8px;
+      transform: rotate(-1.5deg);
+    }
+
+    h1 {
+      font-size: clamp(1.32rem, 3.2vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      max-width: 840px;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 760px;
+    }
+
+    .route-strip {
+      margin-top: 16px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(6, 16, 25, 0.65);
+      border: 1px solid rgba(20, 184, 166, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #cfe3f0;
+    }
+
+    .route-line {
+      flex: 1 1 120px;
+      height: 1px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent) 0,
+        var(--accent) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      position: relative;
+    }
+
+    .route-line::after {
+      content: "✈";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-54%);
+      color: var(--teal);
+      font-size: 13px;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: 420px 1fr;
+        align-items: start;
+      }
+      .composer-sticky {
+        position: sticky;
+        top: 20px;
+      }
+    }
+
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #d7e3ec;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      background: #07121c;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+    }
+
+    textarea.dossier-editor {
+      min-height: 290px;
+      resize: vertical;
+      line-height: 1.65;
+      font-size: 0.94rem;
+    }
+
+    .counter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .counter-row .warn {
+      color: var(--accent);
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pass-wrap input {
+      padding-right: 74px;
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.2s, background 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), #f59e0b);
+      color: #0b131a;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #05211e;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .btn-danger {
+      background: rgba(249, 115, 22, 0.16);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      flex: 1 1 220px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .dossier-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: relative;
+    }
+
+    .dossier-card.unlocked {
+      border-left-color: var(--teal);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.11);
+    }
+
+    .sender {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .locked-box {
+      background: rgba(7, 18, 28, 0.78);
+      border: 1px dashed rgba(234, 179, 8, 0.42);
+      border-radius: 12px;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .locked-box .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .unlocked-content {
+      background: #07121c;
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-radius: 12px;
+      padding: 18px;
+      max-height: 460px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.96rem;
+      color: #f1f7fa;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 46px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 12, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0d262e;
+      color: #e6fffb;
+      border: 1px solid rgba(20, 184, 166, 0.5);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .note-foot {
+      margin-top: 22px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-top-row">
+        <div class="eyebrow">Hành lý chữ &amp; mật thư tiễn du học • AES-256-GCM</div>
+        <div class="boarding-stamp">CLEARED FOR DEPARTURE</div>
+      </div>
+      <h1>TỪ HỘI ĐỒNG THÁM TỬ ĐIÊN DÀNH CHO LÃ XUÂN NGHI</h1>
+      <p class="hero-desc">
+        Kho thư ký gửi trước chuyến bay: mỗi thành viên để lại một thẻ báo cáo, lời chúc hoặc nhật ký dài (~10 trang A4) và niêm phong bằng passcode riêng để Nghi tự tay mở khóa dọc đường du học.
+      </p>
+      <div class="route-strip" aria-label="Tuyến hành trình">
+        <span>HOME BASE</span>
+        <div class="route-line"></div>
+        <span>NEW CAMPUS</span>
+        <span>•</span>
+        <span>OPEN ONLY WITH PASSCODE</span>
+      </div>
+      <div class="stats-bar">
+        <div class="pill">Tổng số thẻ: <strong id="statCards">0</strong></div>
+        <div class="pill">Đang mở khóa: <strong id="statUnlocked">0</strong></div>
+        <div class="pill">Chuẩn tham chiếu: <strong>1 trang A4 ≈ 2.200 ký tự</strong></div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="panel composer-sticky">
+        <div class="panel-title">
+          <span id="formTitle">Soạn mật thư ký gửi</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="cancelEditBtn" style="display:none;">Hủy sửa</button>
+        </div>
+        <p class="panel-sub" id="formSub">Nhập tên, viết thư dài cho chuyến đi và đặt passcode niêm phong.</p>
+
+        <form id="dossierForm">
+          <input type="hidden" id="editingId" />
+
+          <div class="field">
+            <label for="senderName">Tên người gửi</label>
+            <input type="text" id="senderName" placeholder="VD: Thám tử K, Đồng đội..." maxlength="120" required />
+          </div>
+
+          <div class="field">
+            <label for="dossierText">Văn bản cần soạn (hỗ trợ tới ~10 trang A4)</label>
+            <textarea
+              id="dossierText"
+              class="dossier-editor"
+              placeholder="Ghi dặn dò, chuyện cũ, manh mối hoặc lời nhắn mở khi hạ cánh..."
+              maxlength="300000"
+              required
+            ></textarea>
+            <div class="counter-row">
+              <span id="charCounter">0 / 300.000 ký tự</span>
+              <span id="wordCounter">0 từ</span>
+              <span id="pageCounter">~0,0 / 10 trang A4</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="passcodeInput">Passcode khóa thẻ (chữ, số hoặc ký tự tùy ý)</label>
+            <div class="pass-wrap">
+              <input type="password" id="passcodeInput" placeholder="Đặt passcode để mở thẻ sau này..." required />
+              <button type="button" class="toggle-pass" id="togglePassBtn">Hiện</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn">Niêm phong &amp; Gửi thẻ</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="toolbar">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Tìm theo tên người gửi..." />
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="lockAllBtn">Khóa tất cả</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="exportBtn">Xuất JSON</button>
+            <label class="btn btn-ghost btn-sm" style="margin:0; cursor:pointer;">
+              Nhập JSON
+              <input type="file" id="importInput" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="cards" id="cardsContainer"></div>
+      </section>
+    </div>
+
+    <p class="note-foot">
+      Lưu ý: Dữ liệu được mã hóa và lưu trên trình duyệt hiện tại (<code>localStorage</code>). Dùng <strong>Xuất/Nhập JSON</strong> để mang toàn bộ thẻ sang thiết bị du học hoặc nối thêm Firebase/Supabase để dùng chung qua link.
+    </p>
+  </div>
+
+  <div class="modal-backdrop" id="passModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Nhập passcode mở thẻ</h3>
+      <p id="modalDesc">Vui lòng nhập đúng passcode mà người gửi đã đặt.</p>
+      <div class="field" style="margin-bottom:0;">
+        <input type="password" id="modalPassInput" placeholder="Nhập passcode..." autocomplete="off" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="modalCancelBtn">Hủy</button>
+        <button type="button" class="btn btn-teal btn-sm" id="modalConfirmBtn">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'hoidong_thamtudien_laxuannghi_v2';
+    const A4_CHARS = 2200;
+
+    const form = document.getElementById('dossierForm');
+    const editingIdEl = document.getElementById('editingId');
+    const senderEl = document.getElementById('senderName');
+    const textEl = document.getElementById('dossierText');
+    const passEl = document.getElementById('passcodeInput');
+    const togglePassBtn = document.getElementById('togglePassBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    const formTitle = document.getElementById('formTitle');
+    const formSub = document.getElementById('formSub');
+
+    const charCounter = document.getElementById('charCounter');
+    const wordCounter = document.getElementById('wordCounter');
+    const pageCounter = document.getElementById('pageCounter');
+
+    const cardsContainer = document.getElementById('cardsContainer');
+    const searchInput = document.getElementById('searchInput');
+    const statCards = document.getElementById('statCards');
+    const statUnlocked = document.getElementById('statUnlocked');
+
+    const modal = document.getElementById('passModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalPassInput = document.getElementById('modalPassInput');
+    const modalCancelBtn = document.getElementById('modalCancelBtn');
+    const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+    const toastEl = document.getElementById('toast');
+
+    let records = loadRecords();
+    const unlockedCache = new Map();
+    let pendingModalAction = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRecords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder();
+
+    function toBase64(bytes) {
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    function fromBase64(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function deriveKey(passcode, salt) {
+      const keyMaterial = await crypto.subtle.importKey(
+        'raw',
+        encoder.encode(passcode),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptText(plainText, passcode) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(passcode, salt);
+      const cipherBuf = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        key,
+        encoder.encode(plainText)
+      );
+      return {
+        salt: toBase64(salt),
+        iv: toBase64(iv),
+        cipher: toBase64(new Uint8Array(cipherBuf))
+      };
+    }
+
+    async function decryptText(payload, passcode) {
+      const salt = fromBase64(payload.salt);
+      const iv = fromBase64(payload.iv);
+      const cipher = fromBase64(payload.cipher);
+      const key = await deriveKey(passcode, salt);
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv },
+        key,
+        cipher
+      );
+      return decoder.decode(plainBuf);
+    }
+
+    function updateCounters() {
+      const val = textEl.value;
+      const chars = val.length;
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      const pages = chars / A4_CHARS;
+      charCounter.textContent = `${chars.toLocaleString('vi-VN')} / 300.000 ký tự`;
+      wordCounter.textContent = `${words.toLocaleString('vi-VN')} từ`;
+      pageCounter.textContent = `~${pages.toFixed(1).replace('.', ',')} / 10 trang A4`;
+      pageCounter.classList.toggle('warn', pages >= 9.5);
+    }
+
+    textEl.addEventListener('input', updateCounters);
+
+    togglePassBtn.addEventListener('click', () => {
+      const isPass = passEl.type === 'password';
+      passEl.type = isPass ? 'text' : 'password';
+      togglePassBtn.textContent = isPass ? 'Ẩn' : 'Hiện';
+    });
+
+    function resetForm() {
+      editingIdEl.value = '';
+      form.reset();
+      formTitle.textContent = 'Soạn mật thư ký gửi';
+      formSub.textContent = 'Nhập tên, viết thư dài cho chuyến đi và đặt passcode niêm phong.';
+      submitBtn.textContent = 'Niêm phong & Gửi thẻ';
+      cancelEditBtn.style.display = 'none';
+      passEl.type = 'password';
+      togglePassBtn.textContent = 'Hiện';
+      updateCounters();
+    }
+
+    cancelEditBtn.addEventListener('click', resetForm);
+
+    function openPassModal({ title, desc, onConfirm }) {
+      modalTitle.textContent = title;
+      modalDesc.textContent = desc;
+      modalPassInput.value = '';
+      pendingModalAction = onConfirm;
+      modal.classList.add('open');
+      setTimeout(() => modalPassInput.focus(), 50);
+    }
+
+    function closePassModal() {
+      modal.classList.remove('open');
+      pendingModalAction = null;
+      modalPassInput.value = '';
+    }
+
+    modalCancelBtn.addEventListener('click', closePassModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closePassModal();
+    });
+
+    async function submitModal() {
+      const pass = modalPassInput.value;
+      if (!pass) {
+        showToast('Vui lòng nhập passcode.');
+        return;
+      }
+      if (pendingModalAction) {
+        await pendingModalAction(pass);
+      }
+    }
+
+    modalConfirmBtn.addEventListener('click', submitModal);
+    modalPassInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitModal();
+      } else if (e.key === 'Escape') {
+        closePassModal();
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const sender = senderEl.value.trim();
+      const content = textEl.value;
+      const passcode = passEl.value;
+      if (!sender || !content.trim() || !passcode) return;
+
+      submitBtn.disabled = true;
+      try {
+        const encrypted = await encryptText(content, passcode);
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) +
+          ' • ' + now.toLocaleDateString('vi-VN');
+
+        const editId = editingIdEl.value;
+        if (editId) {
+          const idx = records.findIndex(r => r.id === editId);
+          if (idx !== -1) {
+            records[idx] = {
+              ...records[idx],
+              sender,
+              charCount: content.length,
+              wordCount: content.trim().split(/\s+/).length,
+              updatedAt: timeStr,
+              crypto: encrypted
+            };
+            unlockedCache.set(editId, { text: content, passcode });
+            showToast('Đã cập nhật và niêm phong lại thẻ.');
+          }
+        } else {
+          const id = 'dossier_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+          records.unshift({
+            id,
+            sender,
+            charCount: content.length,
+            wordCount: content.trim().split(/\s+/).length,
+            createdAt: timeStr,
+            crypto: encrypted
+          });
+          showToast('Đã lưu thẻ hành lý mã hóa.');
+        }
+
+        saveRecords();
+        resetForm();
+        renderCards();
+      } catch {
+        showToast('Không thể mã hóa văn bản trên trình duyệt này.');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    function renderCards() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = records.filter(r => r.sender.toLowerCase().includes(q));
+
+      statCards.textContent = records.length;
+      statUnlocked.textContent = unlockedCache.size;
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = `
+          <div class="empty">
+            ${records.length === 0
+              ? 'Chưa có thẻ ký gửi nào. Hãy là người đầu tiên soạn hành lý chữ cho Lã Xuân Nghi!'
+              : 'Không tìm thấy thẻ phù hợp với từ khóa.'}
+          </div>
+        `;
+        return;
+      }
+
+      cardsContainer.innerHTML = '';
+      for (const item of filtered) {
+        const isUnlocked = unlockedCache.has(item.id);
+        const estPages = ((item.charCount || 0) / A4_CHARS).toFixed(1).replace('.', ',');
+
+        const card = document.createElement('article');
+        card.className = `dossier-card ${isUnlocked ? 'unlocked' : ''}`;
+
+        const top = document.createElement('div');
+        top.className = 'card-top';
+        top.innerHTML = `
+          <div>
+            <div class="sender">${escapeHtml(item.sender)}</div>
+            <div class="meta">${escapeHtml(item.createdAt)}${item.updatedAt ? ' (đã sửa ' + escapeHtml(item.updatedAt) + ')' : ''}</div>
+          </div>
+          <div class="meta">${(item.charCount || 0).toLocaleString('vi-VN')} ký tự • ~${estPages} trang A4</div>
+        `;
+
+        const body = document.createElement('div');
+        if (isUnlocked) {
+          const contentDiv = document.createElement('div');
+          contentDiv.className = 'unlocked-content';
+          contentDiv.textContent = unlockedCache.get(item.id).text;
+          body.appendChild(contentDiv);
+        } else {
+          body.innerHTML = `
+            <div class="locked-box">
+              <div class="badge">🔒 ĐÃ NIÊM PHONG CHO CHUYẾN BAY</div>
+              <div>Nội dung đang được mã hóa. Nhấn <strong>Mở khóa</strong> và nhập đúng passcode của người gửi để đọc.</div>
+            </div>
+          `;
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+
+        if (!isUnlocked) {
+          const unlockBtn = document.createElement('button');
+          unlockBtn.className = 'btn btn-teal btn-sm';
+          unlockBtn.textContent = 'Mở khóa';
+          unlockBtn.onclick = () => {
+            openPassModal({
+              title: `Mở khóa thẻ của ${item.sender}`,
+              desc: 'Nhập passcode đã đặt khi gửi để giải mã nội dung.',
+              onConfirm: async (pass) => {
+                try {
+                  const plain = await decryptText(item.crypto, pass);
+                  unlockedCache.set(item.id, { text: plain, passcode: pass });
+                  closePassModal();
+                  renderCards();
+                  showToast('Đã mở khóa thẻ.');
+                } catch {
+                  showToast('Sai passcode hoặc dữ liệu không khớp.');
+                }
+              }
+            });
+          };
+          actions.appendChild(unlockBtn);
+        } else {
+          const lockBtn = document.createElement('button');
+          lockBtn.className = 'btn btn-ghost btn-sm';
+          lockBtn.textContent = 'Khóa lại';
+          lockBtn.onclick = () => {
+            unlockedCache.delete(item.id);
+            renderCards();
+          };
+          actions.appendChild(lockBtn);
+
+          const copyBtn = document.createElement('button');
+          copyBtn.className = 'btn btn-ghost btn-sm';
+          copyBtn.textContent = 'Sao chép';
+          copyBtn.onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(unlockedCache.get(item.id).text);
+              showToast('Đã sao chép nội dung.');
+            } catch {
+              showToast('Không thể sao chép tự động.');
+            }
+          };
+          actions.appendChild(copyBtn);
+        }
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'btn btn-ghost btn-sm';
+        editBtn.textContent = 'Sửa';
+        editBtn.onclick = () => {
+          const startEdit = (plain, pass) => {
+            editingIdEl.value = item.id;
+            senderEl.value = item.sender;
+            textEl.value = plain;
+            passEl.value = pass;
+            formTitle.textContent = `Đang sửa thẻ của ${item.sender}`;
+            formSub.textContent = 'Chỉnh sửa văn bản hoặc đổi passcode mới rồi bấm Lưu.';
+            submitBtn.textContent = 'Lưu thay đổi';
+            cancelEditBtn.style.display = 'inline-flex';
+            updateCounters();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          };
+
+          if (unlockedCache.has(item.id)) {
+            const cached = unlockedCache.get(item.id);
+            startEdit(cached.text, cached.passcode);
+          } else {
+            openPassModal({
+              title: `Xác thực để sửa thẻ của ${item.sender}`,
+              desc: 'Nhập passcode hiện tại để mở khóa trước khi chỉnh sửa.',
+              onConfirm: async (pass) => {
+                try {
+                  const plain = await decryptText(item.crypto, pass);
+                  unlockedCache.set(item.id, { text: plain, passcode: pass });
+                  closePassModal();
+                  renderCards();
+                  startEdit(plain, pass);
+                } catch {
+                  showToast('Sai passcode.');
+                }
+              }
+            });
+          }
+        };
+        actions.appendChild(editBtn);
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn btn-danger btn-sm';
+        delBtn.textContent = 'Xóa';
+        delBtn.onclick = () => {
+          openPassModal({
+            title: `Xóa thẻ của ${item.sender}`,
+            desc: 'Nhập đúng passcode của thẻ để xác nhận xóa vĩnh viễn.',
+            onConfirm: async (pass) => {
+              try {
+                await decryptText(item.crypto, pass);
+                records = records.filter(r => r.id !== item.id);
+                unlockedCache.delete(item.id);
+                saveRecords();
+                closePassModal();
+                renderCards();
+                showToast('Đã xóa thẻ.');
+              } catch {
+                showToast('Sai passcode — không thể xóa.');
+              }
+            }
+          });
+        };
+        actions.appendChild(delBtn);
+
+        card.append(top, body, actions);
+        cardsContainer.appendChild(card);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    searchInput.addEventListener('input', renderCards);
+
+    document.getElementById('lockAllBtn').addEventListener('click', () => {
+      unlockedCache.clear();
+      renderCards();
+      showToast('Đã khóa lại tất cả thẻ.');
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hoidong-tham-tu-dien-la-xuan-nghi.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất bản sao lưu mã hóa (.json).');
+    });
+
+    document.getElementById('importInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!Array.isArray(data)) throw new Error('Invalid format');
+        const existingIds = new Set(records.map(r => r.id));
+        let added = 0;
+        for (const row of data) {
+          if (row && row.id && row.sender && row.crypto && !existingIds.has(row.id)) {
+            records.push(row);
+            added++;
+          }
+        }
+        saveRecords();
+        renderCards();
+        showToast(`Đã nhập thêm ${added} thẻ mã hóa.`);
+      } catch {
+        showToast('File JSON không hợp lệ.');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    updateCounters();
+    renderCards();
+  </script>
+</body>
+</html>
